@@ -273,7 +273,7 @@ export function buildItineraryJsonLd(
         priceCurrency: 'USD',
         description:
           itinerary.priceNote ||
-          `Indicative pricing from US$80 per day. Contact us for a personalised quote.`,
+          `Packages for two people from around US$53 to US$80 per day. Contact us for a personalised quote.`,
         seller: provider,
       },
     },

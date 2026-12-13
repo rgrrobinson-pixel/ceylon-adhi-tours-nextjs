@@ -76,7 +76,7 @@ const FAQS = [
   {
     question: 'What does a family tour cost?',
     answer:
-      'The indicative driver-guide rate is from around US$80 per day (car) or from around US$90 per day (Toyota van), for the vehicle — not per person. Exact pricing is confirmed by Adhi for your specific trip. Hotels, meals and site entry tickets are usually separate, so you stay in control of your budget.',
+      'Car tours range from around US$53 to US$80 per day depending on tour length, and the Toyota van from around US$90 per day — priced for the vehicle, not per person. Exact pricing is confirmed by Adhi for your specific trip. Hotels, meals and site entry tickets are usually separate, so you stay in control of your budget.',
   },
 ];
 

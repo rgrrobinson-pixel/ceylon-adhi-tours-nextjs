@@ -13,7 +13,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ceylonadhitour
 export async function generateMetadata(): Promise<Metadata> {
   const { content } = await getSiteContent();
   const title = `Itineraries — ${content.settings.businessName}`;
-  const description = 'Explore our carefully crafted private Sri Lanka tour itineraries. From 7-day highlights circuits to 14-day deep-dives, every route is fully customisable.';
+  const description = 'Explore our carefully crafted private Sri Lanka tour itineraries. From 7-day highlights circuits to 15-day deep-dives, every route is fully customisable.';
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -41,7 +41,7 @@ export default async function ItinerariesPage() {
 
   const jsonLd = buildListingJsonLd({
     name: `Itineraries — ${settings.businessName}`,
-    description: 'Private, fully customisable Sri Lanka tour itineraries led by Adhi, from 7-day highlights circuits to 14- and 15-day deep-dives. Indicative pricing from US$80 per day.',
+    description: 'Private, fully customisable Sri Lanka tour itineraries led by Adhi, from 7-day highlights circuits to 10, 14 and 15-day tours. Packages for two people from around US$53 to US$80 per day.',
     pageUrl: `${SITE_URL}/itineraries`,
     items: itineraries.map((it) => ({
       name: it.title,

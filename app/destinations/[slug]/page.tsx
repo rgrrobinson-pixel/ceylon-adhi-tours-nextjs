@@ -266,7 +266,7 @@ export default async function DestinationPage({ params }: Props) {
             <p>
               Tell us your dates and preferred pace and Adhi will craft a route
               that includes {destination.title} alongside other highlights that
-              suit your interests. Indicative pricing from US$80 per day.
+              suit your interests. Packages for two people from around US$53 to US$80 per day.
             </p>
             <div className="contact__cta">
               <a
