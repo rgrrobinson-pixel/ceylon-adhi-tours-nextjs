@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { getSiteContent } from '@/lib/getContent';
 import { resolveImageUrl } from '@/lib/resolveImage';
-import ChatWidget from '@/components/ChatWidget';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ceylonadhitours.com';
@@ -100,7 +99,7 @@ export default async function RootLayout({
         >
           {children}
         </div>
-        <ChatWidget accent={brand} whatsapp={whatsapp} />
+        {/* Chat assistant switched off 13 Dec 2026 (never connected). Re-enable: import ChatWidget and render <ChatWidget accent={brand} whatsapp={whatsapp} /> */}
       </body>
     </html>
   );
