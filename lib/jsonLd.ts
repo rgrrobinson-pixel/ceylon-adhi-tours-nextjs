@@ -36,6 +36,13 @@ export function buildJsonLd(content: SiteContent, siteUrl: string) {
     '@id': businessId,
     name: settings.businessName,
     url: siteUrl,
+    hasMap: 'https://maps.app.goo.gl/Qfixig59GWFvVpj47',
+    sameAs: ['https://maps.app.goo.gl/Qfixig59GWFvVpj47', 'https://www.facebook.com/profile.php?id=61575833057687'],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Galle',
+      addressCountry: 'LK',
+    },
   };
 
   if (settings.tagline) business.description = settings.tagline;

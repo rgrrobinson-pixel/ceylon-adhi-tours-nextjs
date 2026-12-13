@@ -814,6 +814,13 @@ export default async function HomePage() {
             >
               Facebook
             </a>
+            <a
+              href="https://maps.app.goo.gl/Qfixig59GWFvVpj47"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Maps
+            </a>
           </nav>
         </div>
       </footer>
