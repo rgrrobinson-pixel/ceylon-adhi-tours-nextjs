@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/react';
 import {
   Fraunces,
   Inter,
@@ -105,6 +106,7 @@ export default async function RootLayout({
           {children}
         </div>
         {/* Chat assistant switched off 13 Dec 2026 (never connected). Re-enable: import ChatWidget and render <ChatWidget accent={brand} whatsapp={whatsapp} /> */}
+      <Analytics />
       </body>
     </html>
   );
