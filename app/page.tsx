@@ -1,6 +1,6 @@
 import { getSiteContent, computeAggregateRating } from '@/lib/getContent';
 import { buildJsonLd } from '@/lib/jsonLd';
-import { resolveImageUrl } from '@/lib/resolveImage';
+import { resolveImageUrl, resolveImageSrcSet } from '@/lib/resolveImage';
 import { Stars } from '@/components/Stars';
 import { LogoMark } from '@/components/Logo';
 import { AboutBody } from '@/components/AboutBody';
@@ -194,6 +194,10 @@ export default async function HomePage() {
             <img
               className="hero__img"
               src={heroImg}
+              srcSet={resolveImageSrcSet(hero.heroImage) ?? undefined}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async"
               alt=""
               aria-hidden="true"
             />

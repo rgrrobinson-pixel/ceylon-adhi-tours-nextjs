@@ -1,4 +1,4 @@
-import { resolveImageUrl } from '@/lib/resolveImage';
+import { resolveImageUrl, resolveImageSrcSet } from '@/lib/resolveImage';
 import type { LandingPage, SiteContent } from '@/lib/types';
 import { SiteChrome } from './SiteChrome';
 
@@ -55,7 +55,11 @@ export function LandingPageView({
       <section className={heroImg ? 'hero' : 'section section--hero'} aria-label={landingPage.title}>
         {heroImg && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="hero__img" src={heroImg} alt="" aria-hidden="true" />
+          <img className="hero__img" src={heroImg}
+              srcSet={resolveImageSrcSet(landingPage.heroImage) ?? undefined}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async" alt="" aria-hidden="true" />
         )}
         {heroImg && <div className="hero__scrim" aria-hidden="true" />}
         <div className={heroImg ? 'container hero__content' : 'container'}>

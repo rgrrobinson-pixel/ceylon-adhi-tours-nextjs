@@ -19,3 +19,19 @@ export function resolveImageUrl(
   if (!builder) return null;
   return width ? builder.width(width).url() : builder.url();
 }
+
+/**
+ * Responsive srcSet for large hero images: phones get a small, modern-format
+ * file instead of the full 1800px image. Returns null for plain strings.
+ */
+export function resolveImageSrcSet(
+  source: ImageSource,
+  widths: number[] = [640, 960, 1280, 1800]
+): string | null {
+  if (!source || typeof source === 'string') return null;
+  const builder = urlForImage(source as never);
+  if (!builder) return null;
+  return widths
+    .map((w) => `${builder.width(w).auto('format').quality(70).url()} ${w}w`)
+    .join(', ');
+}
