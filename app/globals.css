@@ -41,8 +41,8 @@
   --shadow-lg: 0 22px 60px rgba(40,30,10,.16);
   --transition: 220ms cubic-bezier(.16,1,.3,1);
 
-  --font-display: 'Clash Display', 'Georgia', serif;
-  --font-body: 'Satoshi', 'Helvetica Neue', system-ui, sans-serif;
+  --font-display: var(--ff-fraunces), 'Georgia', serif;
+  --font-body: var(--ff-inter), 'Helvetica Neue', system-ui, sans-serif;
 
   --text-xs: clamp(.75rem, .7rem + .2vw, .85rem);
   --text-sm: clamp(.875rem, .82rem + .25vw, .95rem);
@@ -92,8 +92,8 @@
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
-  --font-display: 'Fraunces', 'Georgia', serif;
-  --font-body: 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+  --font-display: var(--ff-fraunces), 'Georgia', serif;
+  --font-body: var(--ff-inter), 'Helvetica Neue', system-ui, sans-serif;
 }
 
 /* THEME 2 — Bold & Modern (dark, vivid, high-energy) */
@@ -122,8 +122,8 @@
   --radius-lg: .75rem;
   --radius-xl: 1rem;
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: var(--ff-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--ff-jakarta), system-ui, sans-serif;
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
   --shadow-md: 0 10px 28px rgba(0,0,0,.5);
@@ -156,8 +156,8 @@
   --radius-lg: 3px;
   --radius-xl: 4px;
 
-  --font-display: 'Libre Baskerville', 'Georgia', serif;
-  --font-body: 'Inter Tight', 'Helvetica Neue', system-ui, sans-serif;
+  --font-display: var(--ff-baskerville), 'Georgia', serif;
+  --font-body: var(--ff-inter-tight), 'Helvetica Neue', system-ui, sans-serif;
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
   --shadow-md: 0 6px 18px rgba(0,0,0,.07);

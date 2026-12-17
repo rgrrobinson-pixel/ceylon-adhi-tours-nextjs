@@ -1,5 +1,23 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import {
+  Fraunces,
+  Inter,
+  Space_Grotesk,
+  Plus_Jakarta_Sans,
+  Libre_Baskerville,
+  Inter_Tight,
+} from 'next/font/google';
+
+// Fonts are self-hosted by Next.js (no render-blocking requests to Google).
+// Only the 'classic' theme's fonts are preloaded; the others load if chosen.
+const fraunces = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--ff-fraunces', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--ff-inter', display: 'swap' });
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--ff-space-grotesk', display: 'swap', preload: false });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--ff-jakarta', display: 'swap', preload: false });
+const baskerville = Libre_Baskerville({ subsets: ['latin'], weight: ['400', '700'], variable: '--ff-baskerville', display: 'swap', preload: false });
+const interTight = Inter_Tight({ subsets: ['latin'], variable: '--ff-inter-tight', display: 'swap', preload: false });
+const fontVars = [fraunces, inter, spaceGrotesk, jakarta, baskerville, interTight].map((f) => f.variable).join(' ');
 import { getSiteContent } from '@/lib/getContent';
 import { resolveImageUrl } from '@/lib/resolveImage';
 
@@ -79,20 +97,7 @@ export default async function RootLayout({
   const whatsapp = content.settings.whatsappNumber || '94701119491';
 
   return (
-    <html lang="en" data-theme={theme}>
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" data-theme={theme} className={fontVars}>
       <body>
         <div
           style={{ ['--brand' as string]: brand }}
