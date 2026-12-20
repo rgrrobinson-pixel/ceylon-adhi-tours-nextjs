@@ -49,6 +49,9 @@ export async function SiteChrome({
     'family-tours-sri-lanka',
     'group-tours-sri-lanka',
     'private-driver-mirissa-south-coast',
+    'ella-train-sri-lanka-private-driver',
+    'relaxed-sri-lanka-tours-mature-travellers',
+    'sigiriya-cultural-triangle-private-tour',
   ]);
   const visibleLandingPages = landingPages.filter(
     (page) => page.slug && !staticLandingSlugs.has(page.slug),
@@ -159,6 +162,9 @@ export async function SiteChrome({
             <a href="/family-tours-sri-lanka">Family tours</a>
             <a href="/group-tours-sri-lanka">Group tours</a>
             <a href="/private-driver-mirissa-south-coast">Mirissa and the south coast</a>
+            <a href="/sigiriya-cultural-triangle-private-tour">Sigiriya and the Cultural Triangle</a>
+            <a href="/ella-train-sri-lanka-private-driver">Ella train</a>
+            <a href="/relaxed-sri-lanka-tours-mature-travellers">Relaxed tours</a>
             {visibleLandingPages.map((page) => (
               <a href={`/${page.slug}`} key={page._id}>
                 {page.title}

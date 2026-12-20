@@ -61,6 +61,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/ella-train-sri-lanka-private-driver`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/relaxed-sri-lanka-tours-mature-travellers`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/sigiriya-cultural-triangle-private-tour`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   const itineraryEntries: MetadataRoute.Sitemap = itinerarySlugs.map(
@@ -88,6 +106,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'family-tours-sri-lanka',
     'group-tours-sri-lanka',
     'private-driver-mirissa-south-coast',
+    'ella-train-sri-lanka-private-driver',
+    'relaxed-sri-lanka-tours-mature-travellers',
+    'sigiriya-cultural-triangle-private-tour',
     'studio',
   ]);
 

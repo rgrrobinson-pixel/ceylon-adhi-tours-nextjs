@@ -19,6 +19,9 @@ const RESERVED_SLUGS = new Set([
   'family-tours-sri-lanka',
   'group-tours-sri-lanka',
   'private-driver-mirissa-south-coast',
+  'ella-train-sri-lanka-private-driver',
+  'relaxed-sri-lanka-tours-mature-travellers',
+  'sigiriya-cultural-triangle-private-tour',
 ]);
 
 interface Props {
