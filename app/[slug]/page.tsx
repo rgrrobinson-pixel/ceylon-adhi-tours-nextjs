@@ -18,6 +18,7 @@ const RESERVED_SLUGS = new Set([
   'studio',
   'family-tours-sri-lanka',
   'group-tours-sri-lanka',
+  'private-driver-mirissa-south-coast',
 ]);
 
 interface Props {

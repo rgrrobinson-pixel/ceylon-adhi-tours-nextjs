@@ -55,6 +55,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/private-driver-mirissa-south-coast`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   const itineraryEntries: MetadataRoute.Sitemap = itinerarySlugs.map(
@@ -81,6 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'destinations',
     'family-tours-sri-lanka',
     'group-tours-sri-lanka',
+    'private-driver-mirissa-south-coast',
     'studio',
   ]);
 

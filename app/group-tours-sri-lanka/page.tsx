@@ -66,7 +66,7 @@ const FAQS = [
   {
     question: 'How many people can travel in the van?',
     answer:
-      'Adhi’s air-conditioned Toyota van comfortably carries a group with room to spare, plus space for everyone’s luggage — so friends, extended families and small groups all travel together rather than splitting across taxis. Tell Adhi your exact group size and he’ll confirm the right vehicle for you.',
+      'Adhi’s air-conditioned Toyota van comfortably carries 5–6 people plus everyone’s luggage, so friends, extended families and small groups all travel together rather than splitting across taxis. For bigger groups, Adhi arranges a larger van with an experienced driver. Tell Adhi your exact group size and he’ll confirm the right vehicle for you.',
   },
   {
     question: 'Is it cheaper to travel as a group with a private driver?',
@@ -76,7 +76,7 @@ const FAQS = [
   {
     question: 'What does a group tour cost?',
     answer:
-      'The indicative driver-guide rate is from around US$90 per day for the Toyota van — for the vehicle, not per person. Exact pricing is confirmed by Adhi for your specific trip. Hotels, meals and site entry tickets are usually separate, so your group stays in control of its budget.',
+      'The indicative driver-guide rate is from around US$90 per day for the Toyota van, and from around US$100 per day for a larger van on tours of more than 7 days — for the vehicle, not per person. Exact pricing is confirmed by Adhi for your specific trip. Hotels, meals and site entry tickets are usually separate, so your group stays in control of its budget.',
   },
 ];
 
@@ -150,7 +150,7 @@ export default async function GroupToursPage() {
             <li><strong>Stay together</strong> — no splitting across multiple taxis or coaches</li>
             <li><strong>Better value</strong> — one vehicle rate shared across the group</li>
             <li><strong>Your schedule</strong> — depart when you want, stop where you like</li>
-            <li><strong>Spacious Toyota van</strong> — comfortable for groups of 4–8 people with luggage</li>
+            <li><strong>Spacious Toyota van</strong> — comfortable for 5–6 people with luggage, and a larger van can be arranged for bigger groups</li>
             <li><strong>One trusted guide</strong> — Adhi stays with your group for the entire trip</li>
           </ul>
         </div>

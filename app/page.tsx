@@ -4,6 +4,7 @@ import { resolveImageUrl, resolveImageSrcSet } from '@/lib/resolveImage';
 import { Stars } from '@/components/Stars';
 import { LogoMark } from '@/components/Logo';
 import { AboutBody } from '@/components/AboutBody';
+import { getAllItinerarySlugs } from '@/lib/getPages';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com';
 
@@ -20,6 +21,16 @@ function whatsappHref(num?: string) {
 
 export default async function HomePage() {
   const { content, usingSampleContent } = await getSiteContent();
+  const itinerarySlugs = new Set(
+    await getAllItinerarySlugs().catch(() => [] as string[]),
+  );
+  // Link a package such as "7-day tour" to its day-by-day itinerary page, if one exists.
+  const itineraryHrefFor = (title: string) => {
+    const m = title.match(/(\d+)\s*-?\s*day/i);
+    if (!m) return null;
+    const slug = `${m[1]}-day-private-sri-lanka-tour`;
+    return itinerarySlugs.has(slug) ? `/itineraries/${slug}` : null;
+  };
   const { settings, hero, about, services, faqs, reviews, gallery, destinationsGallery, videoSection, tourPackages } = content;
   const { count, average } = computeAggregateRating(reviews);
 
@@ -376,6 +387,14 @@ export default async function HomePage() {
                     >
                       {tourPackages?.ctaLabel || 'Ask about a package'}
                     </a>
+                    {itineraryHrefFor(p.title) && (
+                      <a
+                        className="pkg-card__itinerary"
+                        href={itineraryHrefFor(p.title) as string}
+                      >
+                        See the day-by-day plan
+                      </a>
+                    )}
                   </article>
                 ))}
               </div>

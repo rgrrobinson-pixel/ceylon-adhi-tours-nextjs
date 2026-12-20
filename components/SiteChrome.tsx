@@ -48,6 +48,7 @@ export async function SiteChrome({
   const staticLandingSlugs = new Set([
     'family-tours-sri-lanka',
     'group-tours-sri-lanka',
+    'private-driver-mirissa-south-coast',
   ]);
   const visibleLandingPages = landingPages.filter(
     (page) => page.slug && !staticLandingSlugs.has(page.slug),
@@ -157,6 +158,7 @@ export async function SiteChrome({
           >
             <a href="/family-tours-sri-lanka">Family tours</a>
             <a href="/group-tours-sri-lanka">Group tours</a>
+            <a href="/private-driver-mirissa-south-coast">Mirissa and the south coast</a>
             {visibleLandingPages.map((page) => (
               <a href={`/${page.slug}`} key={page._id}>
                 {page.title}
