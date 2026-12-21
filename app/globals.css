@@ -374,6 +374,12 @@ p { text-wrap: pretty; }
   gap: .9rem;
   margin-top: 2rem;
 }
+.hero--itinerary { min-height: 64vh; }
+.hero--itinerary .hero__scrim {
+  background: linear-gradient(180deg, rgba(12,24,20,.35) 0%, rgba(12,24,20,.45) 40%, rgba(12,24,20,.80) 100%);
+}
+.hero .btn--ghost { color: #fff; border-color: rgba(255,255,255,.8); }
+.hero .btn--ghost:hover { background: #fff; color: var(--color-primary); }
 
 /* ---------- SECTIONS ---------- */
 .section { padding-block: clamp(3.5rem, 8vw, 7rem); }

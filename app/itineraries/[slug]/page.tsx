@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getItineraryBySlug, getAllItinerarySlugs, getAllDestinations } from '@/lib/getPages';
 import { getSiteContent } from '@/lib/getContent';
-import { resolveImageUrl } from '@/lib/resolveImage';
+import { resolveImageUrl, resolveImageSrcSet } from '@/lib/resolveImage';
 import { buildItineraryJsonLd } from '@/lib/jsonLd';
 import { SiteChrome } from '@/components/SiteChrome';
 
@@ -55,9 +55,26 @@ export default async function ItineraryPage({ params }: Props) {
 
   const { settings } = content;
 
-  const heroImgUrl = itinerary.heroImage
-    ? resolveImageUrl(itinerary.heroImage, 1400)
+  // Some hero photos in the Studio don't work as a wide banner (for example a
+  // portrait photo of only sky). Swap those for a better photo already on the
+  // site. If the photo is changed in the Studio, the new one is used.
+  const HERO_REPLACEMENTS: Record<string, string> = {
+    // 10-day tour: sky-only photo -> Mirissa beach
+    '746c74588cb91a8a1da95b3cd04f7cc04fe1a2d9':
+      'https://cdn.sanity.io/images/oxf8mshc/production/cbfb057c888de67714c78e3f48b86686b9fcb2ae-3992x2992.jpg?w=1800&fit=max&auto=format',
+  };
+  const studioHeroUrl = itinerary.heroImage
+    ? resolveImageUrl(itinerary.heroImage, 1800)
     : null;
+  const replacement = studioHeroUrl
+    ? Object.entries(HERO_REPLACEMENTS).find(([id]) => studioHeroUrl.includes(id))?.[1]
+    : undefined;
+  const heroImgUrl = replacement || studioHeroUrl;
+  const heroSrcSet = replacement
+    ? undefined
+    : itinerary.heroImage
+      ? resolveImageSrcSet(itinerary.heroImage) ?? undefined
+      : undefined;
 
   const jsonLd = buildItineraryJsonLd(
     itinerary,
@@ -83,12 +100,20 @@ export default async function ItineraryPage({ params }: Props) {
       />
 
       {/* Hero */}
-      <section className="section section--hero" style={heroImgUrl ? { backgroundImage: `url(${heroImgUrl})` } : undefined}>
-        <div className="container">
+      <section className={heroImgUrl ? 'hero hero--itinerary' : 'section section--hero'}>
+        {heroImgUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="hero__img" src={heroImgUrl} srcSet={heroSrcSet}
+              sizes="100vw" fetchPriority="high" decoding="async" alt="" aria-hidden="true" />
+        )}
+        {heroImgUrl && <div className="hero__scrim" aria-hidden="true" />}
+        <div className={heroImgUrl ? 'container hero__content' : 'container'}>
           <p className="eyebrow">{itinerary.durationDays} days</p>
           <h1>{itinerary.title}</h1>
-          {itinerary.summary && <p className="lead">{itinerary.summary}</p>}
-          <div className="hero__actions">
+          {itinerary.summary && (
+            <p className={heroImgUrl ? 'hero__sub' : 'lead'}>{itinerary.summary}</p>
+          )}
+          <div className={heroImgUrl ? 'hero__cta' : 'hero__actions'}>
             {waHref && (
               <a
                 className="btn btn--whatsapp"
